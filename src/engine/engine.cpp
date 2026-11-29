@@ -5,7 +5,10 @@
 #include "../interpreter/interpreter.hpp"
 #include <stdexcept>
 
-double Engine::execute(const std::string& source) const
+double Engine::execute(
+    const std::string& source,
+    ExecutionEnvironment& environment
+) const
 {
     Lexer lexer(source);
     Parser parser(lexer);
@@ -28,5 +31,9 @@ double Engine::execute(const std::string& source) const
 
     Interpreter interpreter;
 
-    return interpreter.evaluate(*declaration->initializer);
+    double result = interpreter.evaluate(*declaration->initializer);
+
+    environment.declareVariable(declaration->name, result);
+
+    return result;
 }
