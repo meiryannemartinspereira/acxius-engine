@@ -31,7 +31,7 @@ double Engine::execute(
 
     Interpreter interpreter;
 
-    double result = interpreter.evaluate(*declaration->initializer);
+    double result = interpreter.evaluate(*declaration->initializer, environment);
 
     environment.declareVariable(declaration->name, result);
 
